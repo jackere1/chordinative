@@ -1,0 +1,69 @@
+.picker {
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 16px;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 12px;
+}
+
+.section {
+  margin-bottom: 14px;
+}
+
+.sectionTitle {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.rootGrid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 4px;
+}
+
+.typeGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.rootBtn,
+.typeBtn {
+  padding: 8px 4px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  background: var(--color-bg);
+  transition: all var(--transition-fast);
+}
+
+.rootBtn:hover,
+.typeBtn:hover {
+  background: var(--color-surface-hover);
+}
+
+.rootBtn.active,
+.typeBtn.active {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--color-text-dim);
+  text-align: center;
+  padding: 8px;
+}
