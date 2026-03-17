@@ -28,6 +28,12 @@ export const COMMON_MOVES = [
     example: 'Dm7 – G7 – Cmaj7',
   },
   {
+    name: 'iiø – V – i (Minor)',
+    description: 'The minor key ii-V-i. Half-diminished tension resolving through the dominant to minor home.',
+    genres: ['Jazz', 'Classical', 'Film Score'],
+    example: 'Dø – G7 – Cm',
+  },
+  {
     name: 'I – vi – IV – V',
     description: 'The 1950s progression. Nostalgic, gentle, endlessly singable.',
     genres: ['Ballad', 'Pop', 'Doo-wop'],

@@ -106,3 +106,14 @@
   color: var(--color-text-dim);
   margin-top: 4px;
 }
+
+@media (min-width: 1024px) {
+  .overlay {
+    max-height: 40vh;
+  }
+  .content {
+    padding: 20px 32px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}

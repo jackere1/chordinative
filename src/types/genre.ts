@@ -10,4 +10,5 @@ export interface GenrePreset {
   bassMode: BassMode;
   drumPattern: DrumPatternName;
   description: string;
+  artist?: string;
 }

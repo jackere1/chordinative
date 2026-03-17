@@ -97,3 +97,16 @@
 .spacer {
   flex: 1;
 }
+
+@media (min-width: 1024px) {
+  .transport {
+    padding: 0 32px;
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .transport {
+    padding: 0 48px;
+  }
+}

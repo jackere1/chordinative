@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { NoteName, ChordTypeName } from '@/types/music';
 import { ROOTS } from '@/constants/notes';
-import { CHORD_TYPES } from '@/constants/chords';
+import { CHORD_TYPES, CHORD_GROUPS } from '@/constants/chords';
 import { useProgressionStore } from '@/store/useProgressionStore';
 import { useUIStore } from '@/store/useUIStore';
 import { useChordPreview } from '@/hooks/useChordPreview';
@@ -56,17 +56,26 @@ export function ChordPicker() {
 
       <div className={styles.section}>
         <div className={styles.sectionTitle}>Type</div>
-        <div className={styles.typeGrid}>
-          {CHORD_TYPES.map((ct) => (
-            <button
-              key={ct.name}
-              className={`${styles.typeBtn} ${selectedType === ct.name ? styles.active : ''}`}
-              onClick={() => handleTypeClick(ct.name)}
-            >
-              {ct.symbol || 'Maj'}
-            </button>
-          ))}
-        </div>
+        {CHORD_GROUPS.map((group) => (
+          <div key={group.label} className={styles.typeGroup}>
+            <div className={styles.groupLabel}>{group.label}</div>
+            <div className={styles.typeGrid}>
+              {group.types.map((typeName) => {
+                const ct = CHORD_TYPES.find(c => c.name === typeName);
+                if (!ct) return null;
+                return (
+                  <button
+                    key={ct.name}
+                    className={`${styles.typeBtn} ${selectedType === ct.name ? styles.active : ''}`}
+                    onClick={() => handleTypeClick(ct.name)}
+                  >
+                    {ct.symbol || 'Maj'}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
 
       {selectedSlot === null && (

@@ -2,27 +2,26 @@ import type { ReactNode } from 'react';
 import styles from './AppShell.module.css';
 
 interface AppShellProps {
-  header: ReactNode;
   genres: ReactNode;
   timeline: ReactNode;
   chordPicker: ReactNode;
   soundPanel: ReactNode;
+  favorites: ReactNode;
   transport: ReactNode;
   theory: ReactNode;
 }
 
 export function AppShell({
-  header,
   genres,
   timeline,
   chordPicker,
   soundPanel,
+  favorites,
   transport,
   theory,
 }: AppShellProps) {
   return (
     <div className={styles.shell}>
-      {header}
       <div className={styles.main}>
         {genres}
         {timeline}
@@ -30,9 +29,12 @@ export function AppShell({
           {chordPicker}
           {soundPanel}
         </div>
+        {favorites}
       </div>
-      {theory}
-      {transport}
+      <div className={styles.footer}>
+        {theory}
+        {transport}
+      </div>
     </div>
   );
 }

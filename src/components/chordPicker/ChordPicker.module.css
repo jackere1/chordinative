@@ -32,9 +32,22 @@
   gap: 4px;
 }
 
+.typeGroup {
+  margin-bottom: 10px;
+}
+
+.groupLabel {
+  font-size: 10px;
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+  padding-left: 2px;
+}
+
 .typeGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
 }
 

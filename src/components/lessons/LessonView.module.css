@@ -1,0 +1,138 @@
+.page {
+  height: calc(100vh - var(--header-height));
+  overflow-y: auto;
+  padding: 32px 20px 64px;
+}
+
+.inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.backLink {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.backLink:hover {
+  color: var(--color-primary);
+}
+
+.lessonNumber {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin-bottom: 32px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.textStep {
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--color-text);
+}
+
+.tryitBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background var(--transition-fast);
+}
+
+.tryitBtn:hover {
+  background: var(--color-primary-hover);
+}
+
+.navFooter {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+}
+
+.navPrev,
+.navNext {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  transition: all var(--transition-fast);
+}
+
+.navPrev:hover,
+.navNext:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.navNext {
+  margin-left: auto;
+  background: var(--color-primary-dim);
+  color: var(--color-primary);
+}
+
+.navNext:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.notFound {
+  text-align: center;
+  padding: 64px 20px;
+  color: var(--color-text-muted);
+}
+
+.notFound a {
+  color: var(--color-primary);
+}
+
+.completeBtn {
+  display: block;
+  margin: 24px auto 0;
+  padding: 10px 24px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-dim);
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.completeBtn:hover {
+  background: var(--color-accent);
+  color: #fff;
+}
