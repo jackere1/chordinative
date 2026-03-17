@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { ChordSlot } from '@/types/progression';
-import type { VoicingMode, BassMode, DrumPatternName } from '@/types/playback';
+import type { VoicingMode, BassMode, DrumPatternName, ToneName } from '@/types/playback';
 
 export interface Favorite {
   id: string;
@@ -10,6 +10,7 @@ export interface Favorite {
   voicing: VoicingMode;
   bassMode: BassMode;
   drumPattern: DrumPatternName;
+  tone: ToneName;
   createdAt: number;
 }
 

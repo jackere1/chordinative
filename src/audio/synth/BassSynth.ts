@@ -46,5 +46,26 @@ export function playBassLine(
       }
       break;
     }
+
+    case 'arpeggio': {
+      // Plays chord tones: root, 3rd, 5th, octave as a bass line
+      const step = barDuration / 4;
+      const arpNotes = [bass, bass + 4, bass + 7, bass + 12];
+      for (let i = 0; i < 4; i++) {
+        playNote(ctx, destination, arpNotes[i]!, startTime + i * step, step * 0.8, 'triangle', envelope);
+      }
+      break;
+    }
+
+    case 'syncopated': {
+      // Offbeat hits: rest-hit-rest-hit pattern with a pickup note
+      const step = barDuration / 8;
+      // Hits on: beat 1, the "and" of 2, beat 3, the "and" of 4
+      const hitSteps = [0, 3, 4, 7];
+      for (const s of hitSteps) {
+        playNote(ctx, destination, bass, startTime + s * step, step * 0.8, 'triangle', envelope);
+      }
+      break;
+    }
   }
 }

@@ -46,5 +46,23 @@ export function applyVoicing(
         onsets: wave.map((_, i) => i * step),
       };
     }
+
+    case 'strum': {
+      const sorted = [...notes].sort((a, b) => a - b);
+      const strumDelay = 0.03;
+      return {
+        notes: sorted,
+        onsets: sorted.map((_, i) => i * strumDelay),
+      };
+    }
+
+    case 'spread': {
+      const sorted = [...notes].sort((a, b) => a - b);
+      const spread = [sorted[0]! - 12, ...sorted.slice(1), sorted[sorted.length - 1]! + 12];
+      return {
+        notes: spread,
+        onsets: spread.map(() => 0),
+      };
+    }
   }
 }

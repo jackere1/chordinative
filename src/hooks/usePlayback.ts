@@ -17,6 +17,8 @@ export function usePlayback() {
         voicing: useSoundStore.getState().voicing,
         bassMode: useSoundStore.getState().bassMode,
         drumPattern: useSoundStore.getState().drumPattern,
+        tone: useSoundStore.getState().tone,
+        swing: useSoundStore.getState().swing,
       }),
       (bar, beat) => {
         usePlaybackStore.getState().setPosition(bar, beat);

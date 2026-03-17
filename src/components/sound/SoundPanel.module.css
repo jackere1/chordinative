@@ -49,3 +49,22 @@
   background: var(--color-primary);
   color: #fff;
 }
+
+.sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 480px) {
+  .panel {
+    padding: 10px;
+  }
+  .optionBtn {
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+  .section {
+    margin-bottom: 10px;
+  }
+}

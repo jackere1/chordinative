@@ -12,12 +12,15 @@ export function GenrePanel() {
   const setBassMode = useSoundStore((s) => s.setBassMode);
   const setDrumPattern = useSoundStore((s) => s.setDrumPattern);
 
+  const setTone = useSoundStore((s) => s.setTone);
+
   const handleSelect = (preset: GenrePreset) => {
     loadPreset(preset);
     setBpm(preset.bpm);
     setVoicing(preset.voicing);
     setBassMode(preset.bassMode);
     setDrumPattern(preset.drumPattern);
+    if (preset.tone) setTone(preset.tone);
   };
 
   return (

@@ -1,5 +1,5 @@
 import type { ChordDef } from './music';
-import type { BassMode, VoicingMode, DrumPatternName } from './playback';
+import type { BassMode, VoicingMode, DrumPatternName, ToneName } from './playback';
 
 export interface GenrePreset {
   name: string;
@@ -9,6 +9,7 @@ export interface GenrePreset {
   voicing: VoicingMode;
   bassMode: BassMode;
   drumPattern: DrumPatternName;
+  tone?: ToneName;
   description: string;
   artist?: string;
 }

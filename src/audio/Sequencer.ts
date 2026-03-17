@@ -4,8 +4,9 @@ import { playBassLine } from './synth/BassSynth';
 import { scheduleDrumBar } from './drums/DrumMachine';
 import { buildChord } from '@/engine/chordBuilder';
 import { DRUM_PATTERNS } from '@/constants/drums';
+import { TONE_PRESETS } from '@/constants/tones';
 import type { ChordSlot } from '@/types/progression';
-import type { VoicingMode, BassMode, DrumPatternName } from '@/types/playback';
+import type { VoicingMode, BassMode, DrumPatternName, ToneName } from '@/types/playback';
 
 export interface SequencerState {
   bars: ChordSlot[];
@@ -13,6 +14,8 @@ export interface SequencerState {
   voicing: VoicingMode;
   bassMode: BassMode;
   drumPattern: DrumPatternName;
+  tone: ToneName;
+  swing: number; // 0-100
 }
 
 type PositionCallback = (bar: number, beat: number) => void;
@@ -63,6 +66,7 @@ export class Sequencer {
 
       if (slot?.chord) {
         const notes = buildChord(slot.chord.root, slot.chord.type);
+        const tonePreset = TONE_PRESETS.find(t => t.name === state.tone) ?? TONE_PRESETS[0]!;
 
         playChord(
           this.engine.ctx,
@@ -71,6 +75,7 @@ export class Sequencer {
           state.voicing,
           this.nextBarTime,
           barDuration * 0.95,
+          tonePreset,
         );
 
         playBassLine(
@@ -90,6 +95,7 @@ export class Sequencer {
         pattern,
         this.nextBarTime,
         barDuration,
+        state.swing,
       );
 
       this.onPosition(barIndex, 0);

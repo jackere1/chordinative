@@ -7,6 +7,7 @@ import { useUIStore } from '@/store/useUIStore';
 import { AudioEngine } from '@/audio/AudioEngine';
 import { playChord } from '@/audio/synth/ChordSynth';
 import { buildChord } from '@/engine/chordBuilder';
+import { TONE_PRESETS } from '@/constants/tones';
 import { formatChordName } from '@/utils/notation';
 import styles from './FavoritesPanel.module.css';
 
@@ -19,7 +20,7 @@ export function FavoritesPanel() {
   const handleSave = useCallback(() => {
     const { bars } = useProgressionStore.getState();
     const { bpm } = usePlaybackStore.getState();
-    const { voicing, bassMode, drumPattern } = useSoundStore.getState();
+    const { voicing, bassMode, drumPattern, tone } = useSoundStore.getState();
 
     const hasChords = bars.some((b) => b.chord !== null);
     if (!hasChords) return;
@@ -36,6 +37,7 @@ export function FavoritesPanel() {
       voicing,
       bassMode,
       drumPattern,
+      tone,
     });
   }, [saveFavorite]);
 
@@ -52,6 +54,7 @@ export function FavoritesPanel() {
     soundStore.setVoicing(fav.voicing);
     soundStore.setBassMode(fav.bassMode);
     soundStore.setDrumPattern(fav.drumPattern);
+    if (fav.tone) soundStore.setTone(fav.tone);
   }, []);
 
   const handlePlay = useCallback((fav: Favorite) => {
@@ -60,12 +63,13 @@ export function FavoritesPanel() {
 
     const beatDuration = 60 / fav.bpm;
     const barDuration = beatDuration * 4;
+    const tonePreset = TONE_PRESETS.find(t => t.name === fav.tone) ?? TONE_PRESETS[0]!;
 
     fav.bars.forEach((slot, i) => {
       if (!slot.chord) return;
       const notes = buildChord(slot.chord.root, slot.chord.type);
       const startTime = engine.currentTime + i * barDuration + 0.01;
-      playChord(engine.ctx, engine.chordGain, notes, fav.voicing, startTime, barDuration * 0.9);
+      playChord(engine.ctx, engine.chordGain, notes, fav.voicing, startTime, barDuration * 0.9, tonePreset);
     });
   }, []);
 

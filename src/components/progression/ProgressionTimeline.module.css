@@ -24,3 +24,13 @@
   gap: 8px;
   margin-top: 12px;
 }
+
+@media (max-width: 480px) {
+  .container {
+    padding: 10px;
+  }
+  .grid {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

@@ -80,3 +80,20 @@
   text-align: center;
   padding: 8px;
 }
+
+@media (max-width: 480px) {
+  .picker {
+    padding: 10px;
+  }
+  .rootGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .typeGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .rootBtn,
+  .typeBtn {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+}

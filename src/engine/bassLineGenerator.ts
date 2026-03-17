@@ -46,5 +46,25 @@ export function generateBassLine(
         duration: step * 0.8,
       }));
     }
+
+    case 'arpeggio': {
+      const step = barDuration / 4;
+      const arpNotes = [bass, bass + 4, bass + 7, bass + 12];
+      return arpNotes.map((midi, i) => ({
+        midi,
+        onset: i * step,
+        duration: step * 0.8,
+      }));
+    }
+
+    case 'syncopated': {
+      const step = barDuration / 8;
+      const hitSteps = [0, 3, 4, 7];
+      return hitSteps.map((s) => ({
+        midi: bass,
+        onset: s * step,
+        duration: step * 0.8,
+      }));
+    }
   }
 }

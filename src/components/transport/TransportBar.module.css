@@ -98,6 +98,29 @@
   flex: 1;
 }
 
+@media (max-width: 480px) {
+  .transport {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  .playBtn {
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+  }
+  .bpmSection {
+    max-width: 140px;
+  }
+  .bpmLabel,
+  .barLabel {
+    display: none;
+  }
+  .theoryBtn {
+    font-size: 11px;
+    padding: 4px 8px;
+  }
+}
+
 @media (min-width: 1024px) {
   .transport {
     padding: 0 32px;
